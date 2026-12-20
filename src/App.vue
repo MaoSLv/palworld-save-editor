@@ -556,15 +556,16 @@ onMounted(async () => {
             <span class="meta-item">{{ t("nItems", { n: items.length }) }}</span>
           </div>
         </div>
-        <div class="grow"></div>
-        <span v-if="gameRunning" class="badge warn">{{ t("gameRunning") }}</span>
-        <button class="small ghost" @click="renameCurrent" :disabled="!currentDir">{{ t("rename") }}</button>
-        <button class="small ghost" @click="openFolder(meta)" :disabled="!currentDir">{{ t("openFolder") }}</button>
-        <button @click="reload" :disabled="!currentDir || loading">{{ t("reload") }}</button>
-        <button class="ghost" @click="revertAll" :disabled="!changedCount">{{ t("revert") }}</button>
-        <button class="primary" @click="save" :disabled="!changedCount || saving">
-          {{ saving ? t("saving") : changedCount ? t("saveChangesN", { n: changedCount }) : t("saveChanges") }}
-        </button>
+        <div class="actions">
+          <span v-if="gameRunning" class="badge warn">{{ t("gameRunning") }}</span>
+          <button class="small ghost" @click="renameCurrent" :disabled="!currentDir">{{ t("rename") }}</button>
+          <button class="small ghost" @click="openFolder(meta)" :disabled="!currentDir">{{ t("openFolder") }}</button>
+          <button @click="reload" :disabled="!currentDir || loading">{{ t("reload") }}</button>
+          <button class="ghost" @click="revertAll" :disabled="!changedCount">{{ t("revert") }}</button>
+          <button class="primary" @click="save" :disabled="!changedCount || saving">
+            {{ saving ? t("saving") : changedCount ? t("saveChangesN", { n: changedCount }) : t("saveChanges") }}
+          </button>
+        </div>
       </header>
 
       <div class="toolbar">
@@ -725,8 +726,11 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 .w-name {
+  flex: 0 1 auto;
+  min-width: 0;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -760,7 +764,11 @@ onMounted(async () => {
   background: rgba(255, 138, 61, 0.16);
   color: var(--accent2);
   border: 1px solid rgba(255, 138, 61, 0.28);
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .w-meta {
   font-size: 11px;
@@ -770,7 +778,8 @@ onMounted(async () => {
 .w-id {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px 6px;
   margin-top: 4px;
 }
 .id-chip {
@@ -784,9 +793,15 @@ onMounted(async () => {
   padding: 1px 5px;
 }
 .id-chip.big {
+  display: inline-block;
   cursor: pointer;
   font-size: 11px;
   padding: 2px 6px;
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 .id-chip.big:hover {
   border-color: var(--accent);
@@ -827,10 +842,18 @@ onMounted(async () => {
 }
 .side-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .side-actions button {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.side-actions button.small {
+  padding-left: 8px;
+  padding-right: 8px;
 }
 .dir-err {
   font-size: 10.5px;
@@ -873,22 +896,35 @@ onMounted(async () => {
 .top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   padding: 12px 18px;
   border-bottom: 1px solid var(--line);
 }
 .titles {
+  flex: 1 1 260px;
   min-width: 0;
 }
 .title {
   font-size: 16px;
   font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
 }
 .meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 6px 12px;
   font-size: 11px;
   color: var(--muted);
   margin-top: 4px;
@@ -897,6 +933,8 @@ onMounted(async () => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-width: 0;
+  max-width: 100%;
 }
 .grow {
   flex: 1;
@@ -916,12 +954,22 @@ onMounted(async () => {
 .toolbar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   padding: 12px 18px;
   border-bottom: 1px solid var(--line);
 }
 .search {
+  flex: 1 1 200px;
   width: 300px;
+  max-width: 320px;
+  min-width: 140px;
+}
+.toolbar select {
+  max-width: 230px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .check {
   font-size: 12px;
@@ -939,6 +987,7 @@ onMounted(async () => {
 .batch {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 18px;
   background: rgba(255, 138, 61, 0.08);

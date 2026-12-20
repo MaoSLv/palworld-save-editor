@@ -42,7 +42,7 @@ const UI = {
     openFail: "打开文件夹失败：{e}", loadedN: "已加载 {n} 条物品",
     loadedNOthers: "已加载 {n} 条物品 · 联机玩家：{others}（下拉可切换）", loadFail: "加载失败：{e}",
     badCount: "数量无效", reverted: "已撤销全部未保存的改动", noChanges: "没有改动",
-    gameWarn: "游戏正在运行，建议先完全退出游戏再保存", savedN: "已写入 {n} 处改动，原档备份：{path}",
+    gameWarn: "游戏正在运行：请先退回主标题界面再保存（不必完全退出）", savedN: "已写入 {n} 处改动，原档备份：{path}",
     saveFail: "保存失败：{e}", copiedId: "已复制存档 ID：{v}", saveIdIs: "存档 ID：{v}",
   },
   "zh-Hant": {
@@ -68,7 +68,7 @@ const UI = {
     openFail: "開啟資料夾失敗：{e}", loadedN: "已載入 {n} 筆物品",
     loadedNOthers: "已載入 {n} 筆物品 · 連線玩家：{others}（下拉可切換）", loadFail: "載入失敗：{e}",
     badCount: "數量無效", reverted: "已復原全部未儲存的變更", noChanges: "沒有變更",
-    gameWarn: "遊戲正在執行，建議先完全結束遊戲再儲存", savedN: "已寫入 {n} 處變更，原檔備份：{path}",
+    gameWarn: "偵測到遊戲執行中：請退回主標題畫面再儲存（無需完全結束）", savedN: "已寫入 {n} 處變更，原檔備份：{path}",
     saveFail: "儲存失敗：{e}", copiedId: "已複製存檔 ID：{v}", saveIdIs: "存檔 ID：{v}",
   },
   en: {
@@ -94,7 +94,7 @@ const UI = {
     openFail: "Failed to open folder: {e}", loadedN: "Loaded {n} items",
     loadedNOthers: "Loaded {n} items · co-op players: {others} (switch in the dropdown)", loadFail: "Load failed: {e}",
     badCount: "Invalid quantity", reverted: "All unsaved changes discarded", noChanges: "No changes",
-    gameWarn: "The game is running — exit it fully before saving", savedN: "Wrote {n} change(s), backup: {path}",
+    gameWarn: "Game is running: return to the title screen before saving (no need to fully quit)", savedN: "Wrote {n} change(s), backup: {path}",
     saveFail: "Save failed: {e}", copiedId: "Copied save ID: {v}", saveIdIs: "Save ID: {v}",
   },
   ko: {
