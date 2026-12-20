@@ -1,0 +1,68 @@
+:root {
+  --bg: #121317;
+  --bg2: #171922;
+  --panel: #1b1d27;
+  --panel2: #21242f;
+  --line: #2c303d;
+  --text: #e9eaf0;
+  --muted: #8a8f9e;
+  --accent: #ff8a3d;
+  --accent2: #ffb060;
+  --green: #4ad07a;
+  --red: #ef5b5b;
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  user-select: none;
+  overflow: hidden;
+}
+
+button {
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+button:hover { background: #2a2e3c; border-color: #3a4050; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button.primary {
+  background: linear-gradient(135deg, #ff8a3d, #f2702a);
+  border-color: #f2702a;
+  color: #1a1206;
+  font-weight: 600;
+}
+button.primary:hover { background: linear-gradient(135deg, #ffa055, #ff7d34); }
+button.ghost { background: transparent; }
+button.small { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+
+input[type="text"], input[type="number"], select {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: #141620;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #333846; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #414857; }
+::-webkit-scrollbar-track { background: transparent; }
