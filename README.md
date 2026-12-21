@@ -14,6 +14,10 @@
 </p>
 
 <p align="center"><a href="README.en.md">English</a> | 简体中文</p>
+<p align="center">
+  <img src="docs/preview.jpg" width="860" alt="Palworld Save Editor UI">
+</p>
+
 
 > 🌐 界面与物品名支持 16 种语言，默认跟随系统语言，左下角随时切换。
 >
