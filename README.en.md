@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">English | <a href="README.md">简体中文</a></p>
+<p align="center">
+  <img src="docs/preview.jpg" width="860" alt="Palworld Save Editor UI">
+</p>
+
 
 > 🌐 UI and item names are available in 16 languages — follows your system language by default, switchable at the bottom-left.
 >
