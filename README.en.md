@@ -15,7 +15,7 @@
 
 <p align="center">English | <a href="README.md">简体中文</a></p>
 <p align="center">
-  <img src="docs/preview.jpg" width="860" alt="Palworld Save Editor UI">
+  <img width="1142" height="792" alt="image" src="https://github.com/user-attachments/assets/26a1030b-38d7-4e65-8015-b8e4b83444df" />
 </p>
 
 
